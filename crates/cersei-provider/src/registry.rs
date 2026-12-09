@@ -335,6 +335,10 @@ pub static REGISTRY: &[ProviderEntry] = &[
         default_model: "MiniMax-M3",
         models: &[
             ModelEntry {
+                id: "MiniMax-M4",
+                context_window: 1_000_000,
+            },
+            ModelEntry {
                 id: "MiniMax-M3",
                 context_window: 1_000_000,
             },
@@ -524,6 +528,12 @@ mod tests {
         std::env::remove_var("OPENAI_BASE_URL");
         assert_eq!(base, "https://api.deepseek.com/v1"); // trailing slash trimmed
         assert!(!base.contains("api.openai.com"));
+    }
+
+    #[test]
+    fn minimax_m4_has_its_documented_context_window() {
+        let entry = lookup("minimax").unwrap();
+        assert_eq!(entry.context_window("MiniMax-M4"), 1_000_000);
     }
 
     #[test]
